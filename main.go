@@ -17,10 +17,12 @@ func greet(name string) string {
 func main() {
 	if len(os.Args) < 2 {
 		fmt.Printf("agent-box-pilot %s\n", version)
-		fmt.Println("usage: agent-box-pilot <version|hello [name]>")
+		fmt.Println("usage: agent-box-pilot <version|box|hello [name]>")
 		return
 	}
 	switch os.Args[1] {
+	case "box":
+		fmt.Println("agent-box-pilot")
 	case "version":
 		fmt.Println(version)
 	case "hello":
