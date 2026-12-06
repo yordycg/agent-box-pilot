@@ -1,0 +1,22 @@
+# Política del piloto desechable. `change-class` la lee de origin/main.
+# T1: cambios pequeños de Go, con test, sin tocar reglas ni CI.
+# T2: todo lo demás (docs, workflows, .agents, go.mod) para en el PR.
+version: 1
+base: main
+remote: origin
+integrate: pr
+merge: auto
+t1:
+  - "*.go"
+limits: { lines: 60, files: 3 }
+checks: ["go test ./...", "go vet ./..."]
+merge_protected:
+  - .agents/**
+  - .github/**
+  - AGENTS.md
+  - go.mod
+  - go.sum
+merge_checks:
+  - go test ./...
+  - go vet ./...
+merge_post_checks: []
