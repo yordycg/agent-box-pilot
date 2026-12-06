@@ -2,6 +2,27 @@ package main
 
 import "testing"
 
+func TestReverse(t *testing.T) {
+	cases := []struct {
+		name string
+		in   string
+		want string
+	}{
+		{"empty", "", ""},
+		{"ascii", "hello", "olleh"},
+		{"palindrome", "racecar", "racecar"},
+		{"unicode", "héllo", "olléh"},
+		{"multibyte", "日本語", "語本日"},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			if got := reverse(tc.in); got != tc.want {
+				t.Errorf("reverse(%q) = %q, want %q", tc.in, got, tc.want)
+			}
+		})
+	}
+}
+
 func TestGreet(t *testing.T) {
 	cases := map[string]string{
 		"":      "hello, world",
