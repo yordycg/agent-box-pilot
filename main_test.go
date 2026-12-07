@@ -35,3 +35,12 @@ func TestGreet(t *testing.T) {
 		}
 	}
 }
+
+func TestIsPalindrome(t *testing.T) {
+	cases := map[string]bool{"": true, "a": true, "ana": true, "ab": false, "añeña": true}
+	for in, want := range cases {
+		if got := isPalindrome(in); got != want {
+			t.Fatalf("isPalindrome(%q)=%v, want %v", in, got, want)
+		}
+	}
+}
