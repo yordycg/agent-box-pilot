@@ -27,3 +27,5 @@ es un proxy con allowlist (`opencode.ai`, `proxy.golang.org`,
 ## Fuera de alcance
 
 T3 dentro de la caja, auto-merge, PAT dentro de la caja, otros repos.
+
+<!-- box t2 probe -->
